@@ -1,0 +1,1 @@
+Trevor Nichols. I make the data AI models learn from, the evals that test them, and the systems that produce both.
