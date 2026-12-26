@@ -72,45 +72,32 @@ export function Picture() {
   }, [current, show]);
 
   return (
-    <>
-      <button
-        type="button"
-        className="picture"
-        onClick={next}
-        aria-label="Draw another picture"
-      >
-        <canvas ref={canvas} width={SIZE} height={SIZE} aria-hidden="true" />
-      </button>
-      <p className="caption" aria-live="polite">
-        {pictures[current].caption}
-      </p>
-    </>
+    <button
+      type="button"
+      className="picture"
+      onClick={next}
+      title="Show another sprite by Atlas"
+      aria-label={`${pictures[current].caption} by Atlas. Show another sprite.`}
+    >
+      <canvas ref={canvas} width={SIZE} height={SIZE} aria-hidden="true" />
+    </button>
   );
 }
 
-/**
- * A phrase that changes the picture. With an href it is a link. Without one
- * it is a button, for work that has nowhere to link to yet.
- */
+/** A real link whose focus or hover also changes the sprite. */
 export function Phrase({
   id,
   href,
   children,
 }: {
   id: PictureId;
-  href?: string;
+  href: string;
   children: ReactNode;
 }) {
-  const { current, show } = usePicture();
-  const shared = {
-    className: current === id ? "phrase current" : "phrase",
-    onMouseEnter: () => show(id),
-    onFocus: () => show(id),
-    children,
-  };
-  return href ? (
-    <a href={href} {...shared} />
-  ) : (
-    <button type="button" onClick={() => show(id)} {...shared} />
+  const { show } = usePicture();
+  return (
+    <a href={href} onMouseEnter={() => show(id)} onFocus={() => show(id)}>
+      {children}
+    </a>
   );
 }

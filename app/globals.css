@@ -1,154 +1,68 @@
 :root {
-  --ink: #1b1b1b;
-  --quiet: #6b6b6b;
-  --hairline: #bdbdbd;
+  --ink: #202422;
+  --quiet: #606762;
+  --line: #a6b8ad;
+  --accent: #116044;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font-family: var(--font-spectral), "Iowan Old Style", Georgia, serif;
-  font-weight: 300;
-  font-size: clamp(20px, 1.9vw, 23px);
-  line-height: 1.62;
+  font: 300 clamp(19px, 1.7vw, 22px) / 1.6 var(--font-spectral), Georgia, serif;
 }
 
 main {
-  min-height: 100svh;
-  max-width: 666px;
+  max-width: 690px;
   margin: 0 auto;
-  padding: 56px 28px;
+  padding: clamp(30px, 7vw, 88px) 32px 56px;
 }
 
-h1,
-main > p {
-  margin: 0 0 1em;
-}
-
-h1 {
-  font: inherit;
-  font-weight: 400;
-}
-
-a,
-.phrase {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--hairline);
-  text-underline-offset: 0.24em;
-  transition: text-decoration-color 0.25s;
-}
-
-a:hover,
-.phrase:hover,
-.phrase.current {
-  text-decoration-color: var(--ink);
-}
-
-button.phrase {
-  appearance: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: default;
-}
-
-:focus-visible {
-  outline: 1px solid var(--ink);
-  outline-offset: 5px;
-}
-
-.picture {
-  appearance: none;
-  display: block;
-  width: 96px;
-  height: 96px;
-  margin: 0 0 0 -4px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.picture canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-
-main > .caption {
-  min-height: 1.5em;
-  margin: 18px 0 52px;
-  color: var(--quiet);
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-dl,
-nav {
-  margin: 52px 0 0;
-  font-size: 17px;
-  font-weight: 400;
-}
-
-dl {
-  display: grid;
-  gap: 10px;
-  line-height: 1.55;
-}
-
-dl > div {
-  display: grid;
-  grid-template-columns: 7.2em minmax(0, 1fr);
-}
-
-dt {
-  color: var(--quiet);
-}
-
-dd {
-  margin: 0;
-}
-
-nav {
+header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 26px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 30px;
 }
 
-@media (max-width: 560px) {
-  dl {
-    gap: 14px;
-  }
+h1, h2 { margin: 0; font: inherit; font-weight: 400; }
+h1 { font-size: clamp(31px, 4vw, 39px); letter-spacing: -0.035em; line-height: 1.2; }
+h2 { font-size: 18px; margin-bottom: 14px; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.intro p:last-child { margin-bottom: 0; }
 
-  dl > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
+section { margin-top: 32px; }
+ul { margin: 0; padding: 0 0 0 17px; }
+li { padding-left: 3px; margin: 0 0 12px; font-size: 18px; font-weight: 400; line-height: 1.6; text-wrap: pretty; }
+li::marker { color: #8a9c90; font-size: 0.65em; }
+li:last-child { margin-bottom: 0; }
+.description { color: var(--quiet); }
+.description::before { content: " · "; color: #97a19a; }
+.status { font-size: 0.88em; white-space: nowrap; }
 
-  /* Two lines, so a longer caption never pushes the text down. */
-  main > .caption {
-    min-height: 3em;
-    margin-bottom: 32px;
-  }
+footer { border-top: 1px solid #e4e9e5; margin-top: 32px; padding-top: 18px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; font-weight: 400; color: var(--quiet); }
+
+a { color: inherit; text-decoration: underline 1px var(--line); text-underline-offset: 0.2em; }
+a:hover, a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+.picture { flex: 0 0 auto; display: block; width: 64px; height: 64px; border: 0; padding: 0; background: none; cursor: pointer; }
+.picture canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+@media (max-width: 500px) {
+  main { padding-inline: 24px; }
+  header { margin-bottom: 24px; }
+  .picture { width: 48px; height: 48px; }
+  li { font-size: 17px; margin-bottom: 14px; }
+  nav { gap: 8px 20px; font-size: 15px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  a,
-  .phrase {
-    transition: none;
-  }
+@media (max-width: 360px) {
+  main { padding-inline: 18px; }
+  nav { gap: 8px 16px; }
 }
