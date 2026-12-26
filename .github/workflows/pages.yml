@@ -28,7 +28,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          # Pages can report HTTP while the custom domain's certificate is pending.
+          PAGES_ORIGIN: https://${{ steps.pages.outputs.host }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v5
         with:
